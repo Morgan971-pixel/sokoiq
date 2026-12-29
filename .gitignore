@@ -1,0 +1,17 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+node_modules/
+.next/
+*.egg-info/
+dist/
+build/
+.DS_Store
+*.log
+evals/eval_results.json
+evals/eval_summary.txt
+frontend/tsconfig.tsbuildinfo
+sokoiq.db

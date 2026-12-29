@@ -1,0 +1,205 @@
+{
+  "unit": "KES millions",
+  "rows": [
+    {
+      "ticker": "SCOM",
+      "company": "Safaricom",
+      "period": "Half year to 30 Sep 2026",
+      "published": "2026-11-05",
+      "revenue_label": "Total revenue",
+      "revenue_now": 233683.2,
+      "revenue_prior": 204708.2,
+      "profit_now": 50351.1,
+      "profit_prior": 29189.9,
+      "source_type": "company",
+      "sources": [
+        {
+          "label": "Safaricom results booklet, PDF: all four figures",
+          "url": "https://www.safaricom.co.ke/images/Downloads/HY27-Earnings-Booklet.pdf"
+        }
+      ],
+      "note": "Uses profit for the whole group. Headlines quoting Sh58.2bn, up 36%, count only the share belonging to Safaricom's owners.",
+      "checked": true
+    },
+    {
+      "ticker": "EQTY",
+      "company": "Equity Group",
+      "period": "Nine months to 30 Sep 2026",
+      "published": "2026-11-17",
+      "revenue_label": "Total operating income",
+      "revenue_now": 192049.296,
+      "revenue_prior": 156269.066,
+      "profit_now": 71458.008,
+      "profit_prior": 54123.613,
+      "source_type": "company",
+      "sources": [
+        {
+          "label": "Equity Group results, PDF: all four figures",
+          "url": "https://www.nse.co.ke/wp-content/uploads/Equity-Group-Holdings-Plc-%E2%80%93-Unaudited-Financial-Statements-for-the-Period-Ended-30-September-2026.pdf"
+        }
+      ],
+      "note": "Uses profit for the whole group. Headlines quoting Sh68.7bn count only the share belonging to Equity's owners.",
+      "checked": true
+    },
+    {
+      "ticker": "KCB",
+      "company": "KCB Group",
+      "period": "Nine months to 30 Sep 2026",
+      "published": "2026-11-18",
+      "revenue_label": "Total operating income",
+      "revenue_now": 167802.329,
+      "revenue_prior": 149433.442,
+      "profit_now": 58626.261,
+      "profit_prior": 47323.64,
+      "source_type": "company",
+      "sources": [
+        {
+          "label": "KCB Group results, PDF: all four figures",
+          "url": "https://www.nse.co.ke/wp-content/uploads/KCB-Group-Plc-%E2%80%93-Unaudited-Financial-Statements-for-the-Period-Ended-30-September-2026.pdf"
+        }
+      ],
+      "note": "",
+      "checked": true
+    },
+    {
+      "ticker": "COOP",
+      "company": "Co-operative Bank",
+      "period": "Nine months to 30 Sep 2026",
+      "published": "2026-11-11",
+      "revenue_label": "Total operating income",
+      "revenue_now": 75173.107,
+      "revenue_prior": 67383.79,
+      "profit_now": 27430.223,
+      "profit_prior": 21564.722,
+      "source_type": "company",
+      "sources": [
+        {
+          "label": "Co-op Bank results, PDF: all four figures",
+          "url": "https://www.co-opbank.co.ke/wp-content/uploads/2026/11/47464-Co-op-Bank-Q3-2026-Un-audited-Financials-NTN-33X27.5cm94.pdf"
+        }
+      ],
+      "note": "",
+      "checked": true
+    },
+    {
+      "ticker": "EABL",
+      "company": "East African Breweries",
+      "period": "Full year to 30 Jun 2026",
+      "published": "2026-08-05",
+      "revenue_label": "Net revenue",
+      "revenue_now": 145958,
+      "revenue_prior": 128791,
+      "profit_now": 18228,
+      "profit_prior": 12198,
+      "source_type": "company",
+      "sources": [
+        {
+          "label": "EABL audited results, PDF: all four figures",
+          "url": "https://www.use.or.ug/uploads/39e37f7b-d32a-4d7f-acfd-d43fffb1c848.pdf"
+        }
+      ],
+      "note": "",
+      "checked": true
+    },
+    {
+      "ticker": "KEGN",
+      "company": "KenGen",
+      "period": "Full year to 30 Jun 2026",
+      "published": "2026-09-04",
+      "revenue_label": "Total revenue",
+      "revenue_now": 59712,
+      "revenue_prior": 56098,
+      "profit_now": 10353,
+      "profit_prior": 10481,
+      "source_type": "company",
+      "sources": [
+        {
+          "label": "KenGen audited results, PDF: all four figures",
+          "url": "https://www.nse.co.ke/wp-content/uploads/KenGen-Plc-%E2%80%93-Audited-Financial-Results-for-the-Year-Ended-30-June-2026.pdf"
+        }
+      ],
+      "note": "",
+      "checked": true
+    },
+    {
+      "ticker": "KPLC",
+      "company": "Kenya Power",
+      "period": "Full year to 30 Jun 2026",
+      "published": "2026-09-17",
+      "revenue_label": "Electricity revenue",
+      "revenue_now": 238240,
+      "revenue_prior": 219285,
+      "profit_now": 24989,
+      "profit_prior": 24467,
+      "source_type": "company",
+      "sources": [
+        {
+          "label": "Kenya Power audited results, PDF: all four figures",
+          "url": "https://www.nse.co.ke/wp-content/uploads/Kenya-Power-and-Lighting-Company-Plc-%E2%80%93-Audited-Financial-Results-for-the-Year-Ended-30-June-2026.pdf"
+        }
+      ],
+      "note": "The Sh36.01bn quoted in some reports is profit before tax.",
+      "checked": true
+    },
+    {
+      "ticker": "BAT",
+      "company": "BAT Kenya",
+      "period": "Half year to 30 Jun 2026",
+      "published": "2026-07-23",
+      "revenue_label": "Net revenue",
+      "revenue_now": 12273,
+      "revenue_prior": 11732,
+      "profit_now": 3075,
+      "profit_prior": 2983,
+      "source_type": "company",
+      "sources": [
+        {
+          "label": "BAT Kenya results, PDF: all four figures",
+          "url": "https://www.nse.co.ke/wp-content/uploads/BAT-Kenya-Plc-%E2%80%93-Unaudited-Results-for-the-Six-Months-Ended-30-June-2026.pdf"
+        }
+      ],
+      "note": "",
+      "checked": true
+    },
+    {
+      "ticker": "KQ",
+      "company": "Kenya Airways",
+      "period": "Half year to 30 Jun 2026",
+      "published": "2026-08-25",
+      "revenue_label": "Total income",
+      "revenue_now": 81254,
+      "revenue_prior": 74504,
+      "profit_now": -16075,
+      "profit_prior": -12154,
+      "source_type": "company",
+      "sources": [
+        {
+          "label": "Kenya Airways results, PDF: all four figures",
+          "url": "https://dse.co.tz/storage//securities/KA/financial_statement/Quarterly/XMHvFdg77lXPoTWxTMx2dQetOzgjcdq1S8QDbdLa.pdf"
+        }
+      ],
+      "note": "Both years are losses.",
+      "checked": true
+    },
+    {
+      "ticker": "JUB",
+      "company": "Jubilee Holdings",
+      "period": "Half year to 30 Jun 2026",
+      "published": "2026-08-28",
+      "revenue_label": "Insurance service revenue",
+      "revenue_now": 16881.673,
+      "revenue_prior": 16688.193,
+      "profit_now": 3448.43,
+      "profit_prior": 3060.634,
+      "source_type": "company",
+      "sources": [
+        {
+          "label": "Jubilee results, PDF: all four figures",
+          "url": "https://jubileeinsurance.com/group/wp-content/uploads/2026/08/JHL-2026-Half-Year-Unaudited-Financial-Results-2.pdf"
+        }
+      ],
+      "note": "",
+      "checked": true
+    }
+  ]
+}

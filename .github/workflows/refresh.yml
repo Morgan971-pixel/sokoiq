@@ -1,0 +1,25 @@
+name: refresh ratings
+on:
+  workflow_dispatch:
+  # 16:30 UTC is 19:30 in Nairobi, after the market closes.
+  schedule:
+    - cron: "30 16 * * 1-5"
+permissions: {}
+concurrency:
+  group: refresh
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Refresh every company
+        env:
+          REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
+          API_URL: https://sokoiq-backend.fly.dev
+        run: |
+          set -o pipefail
+          curl --silent --show-error --fail --no-buffer --max-time 1080 \
+            -X POST -H "Authorization: Bearer $REFRESH_TOKEN" "$API_URL/refresh" | tee results.txt
+          # Every company must have reported, and none may have failed.
+          test "$(wc -l < results.txt)" -eq 10
+          ! grep -q '"failed' results.txt
