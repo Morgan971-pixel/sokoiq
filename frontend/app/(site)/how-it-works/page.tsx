@@ -83,7 +83,7 @@ export default async function HowItWorks() {
       band={
         <>
           <h1 className="mt-6 text-3xl font-bold leading-tight sm:text-[2.75rem]">How it works</h1>
-          <p className="mt-3 max-w-2xl text-band-soft">Each company is scored on earnings, price and news. The rating is the average of the three scores.</p>
+          <p className="mt-3 max-w-2xl text-band-soft">Each company is scored on earnings, price and news. The rating is the average.</p>
         </>
       }
     >

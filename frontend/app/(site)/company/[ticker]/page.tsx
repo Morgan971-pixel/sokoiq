@@ -26,7 +26,7 @@ const newsFact = (hs: Headline[]) => {
 const newsRule = (news: number | null, hs: Headline[]) =>
   news === 0 && hs.reduce((sum, h) => sum + h.score, 0) !== 0
     ? "Fewer than 3 were positive or negative, so news scores 0."
-    : "The larger side sets the score.";
+    : "";
 
 function SourceLink({ href, children }: { href: string; children: React.ReactNode }) {
   return <a href={href} target="_blank" rel="noopener noreferrer" className="text-buy underline underline-offset-2">{children}</a>;
