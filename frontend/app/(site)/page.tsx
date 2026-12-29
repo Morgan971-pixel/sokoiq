@@ -62,7 +62,7 @@ export default async function Home() {
     <Shell
       band={
         <>
-          <h1 className="mt-6 max-w-3xl text-3xl font-bold leading-tight sm:text-[2.75rem]">Nairobi stocks on one line, from sell to buy.</h1>
+          <h1 className="mt-6 max-w-3xl text-3xl font-bold leading-tight sm:text-[2.75rem]">Nairobi stock ratings</h1>
           <p className="mt-3 max-w-2xl text-band-soft">Each score averages earnings, price and news with a fixed formula. Pick a company to see the sources.</p>
         </>
       }
