@@ -27,8 +27,8 @@ export function whatChanged({ rating: r, saved }: Pick<LiveResult, "rating" | "s
 }
 
 const REFUSED: Record<number, string> = {
-  4400: "That key or workspace ID does not look right. Check it and try again.",
-  4429: "Too many runs just now. Please try again in 10 minutes.",
+  4400: "Check the API key and workspace ID, then try again.",
+  4429: "Run limit reached. Please try again in 10 minutes.",
 };
 
 const WS_BASE = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000").replace(/^http/, "ws");
@@ -45,7 +45,7 @@ export function startRun(ticker: string, options: { apiKey: string; workspaceId:
   };
   ws.onclose = (e) => {
     if (finished) return;
-    const message = REFUSED[e.code] ?? "The ratings service did not answer. Please try again in a minute.";
+    const message = REFUSED[e.code] ?? "The live run is temporarily unavailable. Please try again shortly.";
     onEvent({ type: "error", data: { message } });
   };
   return ws;

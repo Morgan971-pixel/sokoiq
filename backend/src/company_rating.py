@@ -90,7 +90,7 @@ def write_summary(company: str, r: Rating, e: Earnings | None, p: Price | None, 
     """The standard written brief, built only from the stored numbers."""
     out: list[str] = []
     if r.label == "NO_RATING":
-        missing = [w for f, w in (("missing_earnings", "checked earnings"), ("missing_price", "its 4-week price change")) if f in r.flags]
+        missing = [w for f, w in (("missing_earnings", "earnings"), ("missing_price", "its 4-week price change")) if f in r.flags]
         out.append(f"{company} has no rating because SokoIQ is missing {' and '.join(missing)}.")
     else:
         out.append(f"{company} is rated {r.label}.")

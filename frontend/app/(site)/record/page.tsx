@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Shell } from "@/components/site/Shell";
 import { formatDate, formatScore, getRatings, getRecord, labelText, RECORD_LIMIT, type Label, type RecordRow } from "@/lib/ratings";
 
-export const metadata: Metadata = { title: "Rating record" };
+export const metadata: Metadata = { title: "Rating history" };
 export const dynamic = "force-dynamic";
 
 const INK: Record<Label, string> = { BUY: "text-buy", HOLD: "text-hold", SELL: "text-sell", NO_RATING: "text-muted" };
@@ -73,8 +73,8 @@ export default async function RecordPage({ searchParams }: { searchParams: Promi
     <Shell
       band={
         <>
-          <h1 className="mt-6 text-3xl font-bold leading-tight sm:text-[2.75rem]">Rating record</h1>
-          <p className="mt-3 max-w-2xl text-band-soft">One rating per company for each trading day, kept exactly as it was first saved. Past ratings stay available for comparison with later performance.</p>
+          <h1 className="mt-6 text-3xl font-bold leading-tight sm:text-[2.75rem]">Rating history</h1>
+          <p className="mt-3 max-w-2xl text-band-soft">One rating per company for each trading day. Ratings are not changed after they are published.</p>
         </>
       }
     >
@@ -82,10 +82,10 @@ export default async function RecordPage({ searchParams }: { searchParams: Promi
         <>
           <Filter companies={loaded[1]} current={current} />
           {rows.length > 0 ? <RecordTable rows={rows} /> : <p className="mt-8">No ratings have been saved yet.</p>}
-          {rows.length === RECORD_LIMIT && <p className="mt-4 text-sm text-muted">Showing the newest {RECORD_LIMIT}. Pick a company to go further back.</p>}
+          {rows.length === RECORD_LIMIT && <p className="mt-4 text-sm text-muted">Showing the newest {RECORD_LIMIT}. Select a company to see earlier ratings.</p>}
         </>
       ) : (
-        <p className="mt-8">The ratings service did not answer. Please refresh in a minute.</p>
+        <p className="mt-8">Ratings are temporarily unavailable. Please try again shortly.</p>
       )}
     </Shell>
   );

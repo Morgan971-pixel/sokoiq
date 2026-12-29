@@ -1,12 +1,12 @@
 # SokoIQ
 
-SokoIQ rates 10 stocks on the Nairobi Securities Exchange as BUY, HOLD or SELL, and shows the source behind every number. A fixed formula sets each rating. Visitors can also run the four-agent pipeline live.
+SokoIQ rates 10 stocks on the Nairobi Securities Exchange as BUY, HOLD or SELL, and shows the source behind every number. Ratings come from a fixed formula, and a four-agent pipeline can rerun any of them live.
 
-Live at [sokoiq.vercel.app](https://sokoiq.vercel.app). The site's "How it works" page has the plain-language version of this file.
+Live at [sokoiq.vercel.app](https://sokoiq.vercel.app).
 
 ## The formula
 
-Each company gets three scores, limited to the range -1 to +1. The rating is their plain average.
+Each company gets three scores, limited to the range -1 to +1. The rating is their average.
 
 | Score | How it is worked out | Full score at |
 |---|---|---|
@@ -14,11 +14,11 @@ Each company gets three scores, limited to the range -1 to +1. The rating is the
 | Price | 4-week share price change divided by 10 | 10% |
 | News | +1 or -1 for whichever side has more headlines in the last 90 days, and 0 for a tie or fewer than 3 scored headlines | n/a |
 
-BUY starts at +0.50 and SELL at -0.50; anything between is HOLD. Four rules cover the awkward cases:
+BUY starts at +0.50 and SELL at -0.50; anything between is HOLD. Four further rules apply:
 
 - A company losing money is never rated BUY.
 - Missing earnings or a missing 4-week price change means "No rating".
-- With no recent news, the score averages earnings and price, and says so.
+- With no recent news, the score averages earnings and price.
 - A rating is marked "out of date" once its price is more than 4 days old.
 
 ### Worked example: Kenya Airways
@@ -34,7 +34,7 @@ Results for the half year to 30 June 2026, with prices and headlines fetched on 
 
 The code is in [`backend/src/rating.py`](backend/src/rating.py), a pure function with no network or database access.
 
-## How it runs
+## Architecture
 
 ```
 GitHub Actions, weekdays 19:30 Nairobi
@@ -54,7 +54,7 @@ The refresh handles one company at a time, a minute apart, as the price site's r
 
 Visitors can also watch a live run on any company page. It is a LangGraph pipeline with four agents that run in order and stream their progress over a WebSocket:
 
-1. **Filing analyst** reads the checked earnings table.
+1. **Filing analyst** reads the earnings table.
 2. **Market analyst** reads the latest saved price.
 3. **News analyst** fetches headlines and scores them with fixed word rules.
 4. **Memo writer** applies the formula and writes the summary.
@@ -125,7 +125,7 @@ GitHub Actions runs the same checks on every push.
 | `POST /refresh` | Collects new data; needs the refresh token |
 | `WS /ws/run/{ticker}` | A live run of the four agents |
 
-## Where things are
+## Project structure
 
 ```
 backend/

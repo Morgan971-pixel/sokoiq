@@ -112,7 +112,7 @@ def test_a_news_outage_uses_the_saved_headlines_says_so_and_waits_before_retryin
     calls = news(monkeypatch, httpx.ConnectTimeout("down"))
     for _ in range(2):
         events = run()
-        assert "saved with the 28 Dec 2026 rating" in str(events)
+        assert "using headlines from the 28 Dec 2026 rating" in str(events)
         assert events[-1]["data"]["rating"]["news"] == -1
     assert calls == ["KQ"]
 

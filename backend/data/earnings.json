@@ -14,11 +14,11 @@
       "source_type": "company",
       "sources": [
         {
-          "label": "Safaricom results booklet, PDF: all four figures",
+          "label": "Safaricom results booklet (PDF)",
           "url": "https://www.safaricom.co.ke/images/Downloads/HY27-Earnings-Booklet.pdf"
         }
       ],
-      "note": "Uses profit for the whole group. Headlines quoting Sh58.2bn, up 36%, count only the share belonging to Safaricom's owners.",
+      "note": "Group profit after tax. Reports quoting Sh58.2bn refer to the share due to Safaricom's owners.",
       "checked": true
     },
     {
@@ -34,11 +34,11 @@
       "source_type": "company",
       "sources": [
         {
-          "label": "Equity Group results, PDF: all four figures",
+          "label": "Equity Group results (PDF)",
           "url": "https://www.nse.co.ke/wp-content/uploads/Equity-Group-Holdings-Plc-%E2%80%93-Unaudited-Financial-Statements-for-the-Period-Ended-30-September-2026.pdf"
         }
       ],
-      "note": "Uses profit for the whole group. Headlines quoting Sh68.7bn count only the share belonging to Equity's owners.",
+      "note": "Group profit after tax. Reports quoting Sh68.7bn refer to the share due to Equity's owners.",
       "checked": true
     },
     {
@@ -54,7 +54,7 @@
       "source_type": "company",
       "sources": [
         {
-          "label": "KCB Group results, PDF: all four figures",
+          "label": "KCB Group results (PDF)",
           "url": "https://www.nse.co.ke/wp-content/uploads/KCB-Group-Plc-%E2%80%93-Unaudited-Financial-Statements-for-the-Period-Ended-30-September-2026.pdf"
         }
       ],
@@ -74,7 +74,7 @@
       "source_type": "company",
       "sources": [
         {
-          "label": "Co-op Bank results, PDF: all four figures",
+          "label": "Co-op Bank results (PDF)",
           "url": "https://www.co-opbank.co.ke/wp-content/uploads/2026/11/47464-Co-op-Bank-Q3-2026-Un-audited-Financials-NTN-33X27.5cm94.pdf"
         }
       ],
@@ -94,7 +94,7 @@
       "source_type": "company",
       "sources": [
         {
-          "label": "EABL audited results, PDF: all four figures",
+          "label": "EABL audited results (PDF)",
           "url": "https://www.use.or.ug/uploads/39e37f7b-d32a-4d7f-acfd-d43fffb1c848.pdf"
         }
       ],
@@ -114,7 +114,7 @@
       "source_type": "company",
       "sources": [
         {
-          "label": "KenGen audited results, PDF: all four figures",
+          "label": "KenGen audited results (PDF)",
           "url": "https://www.nse.co.ke/wp-content/uploads/KenGen-Plc-%E2%80%93-Audited-Financial-Results-for-the-Year-Ended-30-June-2026.pdf"
         }
       ],
@@ -134,11 +134,11 @@
       "source_type": "company",
       "sources": [
         {
-          "label": "Kenya Power audited results, PDF: all four figures",
+          "label": "Kenya Power audited results (PDF)",
           "url": "https://www.nse.co.ke/wp-content/uploads/Kenya-Power-and-Lighting-Company-Plc-%E2%80%93-Audited-Financial-Results-for-the-Year-Ended-30-June-2026.pdf"
         }
       ],
-      "note": "The Sh36.01bn quoted in some reports is profit before tax.",
+      "note": "Reports quoting Sh36.01bn refer to profit before tax.",
       "checked": true
     },
     {
@@ -154,7 +154,7 @@
       "source_type": "company",
       "sources": [
         {
-          "label": "BAT Kenya results, PDF: all four figures",
+          "label": "BAT Kenya results (PDF)",
           "url": "https://www.nse.co.ke/wp-content/uploads/BAT-Kenya-Plc-%E2%80%93-Unaudited-Results-for-the-Six-Months-Ended-30-June-2026.pdf"
         }
       ],
@@ -174,11 +174,11 @@
       "source_type": "company",
       "sources": [
         {
-          "label": "Kenya Airways results, PDF: all four figures",
+          "label": "Kenya Airways results (PDF)",
           "url": "https://dse.co.tz/storage//securities/KA/financial_statement/Quarterly/XMHvFdg77lXPoTWxTMx2dQetOzgjcdq1S8QDbdLa.pdf"
         }
       ],
-      "note": "Both years are losses.",
+      "note": "",
       "checked": true
     },
     {
@@ -194,7 +194,7 @@
       "source_type": "company",
       "sources": [
         {
-          "label": "Jubilee results, PDF: all four figures",
+          "label": "Jubilee results (PDF)",
           "url": "https://jubileeinsurance.com/group/wp-content/uploads/2026/08/JHL-2026-Half-Year-Unaudited-Financial-Results-2.pdf"
         }
       ],

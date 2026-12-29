@@ -63,7 +63,7 @@ export default async function Home() {
       band={
         <>
           <h1 className="mt-6 max-w-3xl text-3xl font-bold leading-tight sm:text-[2.75rem]">Nairobi stock ratings</h1>
-          <p className="mt-3 max-w-2xl text-band-soft">Each score averages earnings, price and news with a fixed formula. Pick a company to see the sources.</p>
+          <p className="mt-3 max-w-2xl text-band-soft">Ten companies on the Nairobi Securities Exchange, scored on earnings, price and news.</p>
         </>
       }
     >
@@ -73,7 +73,7 @@ export default async function Home() {
           <RatingList rows={rows} />
         </>
       ) : (
-        <p className="mt-8">{rows ? "No ratings have been published yet." : "The ratings service did not answer. Please refresh in a minute."}</p>
+        <p className="mt-8">{rows ? "No ratings have been published yet." : "Ratings are temporarily unavailable. Please try again shortly."}</p>
       )}
     </Shell>
   );

@@ -12,7 +12,7 @@ export function Shell({ band, children }: { band: React.ReactNode; children: Rea
             <nav className="flex gap-5 text-sm text-band-soft">
               <Link href="/" className="hover:underline">Ratings</Link>
               <Link href="/how-it-works" className="hover:underline">How it works</Link>
-              <Link href="/record" className="hover:underline">Record</Link>
+              <Link href="/record" className="hover:underline">History</Link>
             </nav>
           </header>
           {band}

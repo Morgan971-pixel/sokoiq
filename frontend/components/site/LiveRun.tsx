@@ -10,10 +10,10 @@ const FIELD = "mt-1 w-full rounded border border-[#8B9A93] bg-white px-3 py-2";
 
 function compare(result: LiveResult) {
   const { rating: r, saved } = result;
-  if (!saved) return "Nothing has been saved for this company yet.";
+  if (!saved) return "No published rating yet.";
   const when = formatDate(saved.trade_date);
-  if (saved.score === r.score) return `The same as the saved rating from ${when}.`;
-  return `The saved rating from ${when} is ${labelText(saved.label)} ${formatScore(saved.score)}. ${whatChanged(result)}`;
+  if (saved.score === r.score) return `Unchanged from the ${when} rating.`;
+  return `The ${when} rating is ${labelText(saved.label)} ${formatScore(saved.score)}. ${whatChanged(result)}`;
 }
 
 export function LiveRun({ ticker }: { ticker: string }) {
@@ -47,23 +47,23 @@ export function LiveRun({ ticker }: { ticker: string }) {
 
   return (
     <section id="live-run">
-      <h2 className="mb-2 text-2xl font-bold">Watch the agents work</h2>
-      <p className="mb-4">Four agents run in order, each doing one part of the rating. This uses the saved price and recent headlines, and is not added to the record.</p>
+      <h2 className="mb-2 text-2xl font-bold">Live run</h2>
+      <p className="mb-4">Rerun this rating with the latest headlines. Four agents cover earnings, price, news and the summary.</p>
       <form onSubmit={(e) => { e.preventDefault(); run(); }}>
         <button type="submit" disabled={running} className="rounded bg-buy px-5 py-2.5 font-bold text-white hover:bg-band disabled:bg-muted">
-          {running ? "Running" : result || error ? "Run again" : "Run the four agents"}
+          {running ? "Running" : result || error ? "Run again" : "Run"}
         </button>
         <details className="mt-4">
-          <summary className="cursor-pointer py-1 font-semibold text-buy">Add a written explanation with your Anthropic key</summary>
+          <summary className="cursor-pointer py-1 font-semibold text-buy">Add a longer explanation (Anthropic API key)</summary>
           <label className="mt-2 block max-w-md text-sm">
             Anthropic API key
             <input type="password" autoComplete="off" spellCheck={false} maxLength={300} placeholder="sk-ant-..." value={apiKey} onChange={(e) => setApiKey(e.target.value)} className={FIELD} />
           </label>
           <label className="mt-3 block max-w-md text-sm">
-            Workspace ID, only if your key needs one
+            Workspace ID (optional)
             <input type="text" autoComplete="off" spellCheck={false} maxLength={100} placeholder="wrkspc_..." value={workspaceId} onChange={(e) => setWorkspaceId(e.target.value)} className={FIELD} />
           </label>
-          <p className="mt-2 max-w-md text-sm text-muted">Your key passes through the SokoIQ server to Anthropic for this one run. It is never saved or logged, and it disappears when you leave the page. Anthropic bills your account.</p>
+          <p className="mt-2 max-w-md text-sm text-muted">Your key is sent through SokoIQ to Anthropic for this run only and is not saved or logged. Anthropic bills your account.</p>
         </details>
       </form>
 

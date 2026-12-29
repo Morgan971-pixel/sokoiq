@@ -47,18 +47,18 @@ def _day(d: date) -> str:
 
 
 async def filing_analyst(state: State, runtime: Runtime[Visit]) -> State:
-    _step(runtime, "filing_analyst", "running", "Reading the latest checked results")
+    _step(runtime, "filing_analyst", "running", "Reading the latest results")
     e = load_earnings().get(state["ticker"])
-    _step(runtime, "filing_analyst", "done", f"{e.period}: {describe_earnings(e)}." if e else "No checked results.")
+    _step(runtime, "filing_analyst", "done", f"{e.period}: {describe_earnings(e)}." if e else "No results available.")
     return {"earnings": e}
 
 
 async def market_analyst(state: State, runtime: Runtime[Visit]) -> State:
-    _step(runtime, "market_analyst", "running", "Reading the latest saved price")
+    _step(runtime, "market_analyst", "running", "Reading the latest price")
     saved = record.latest(state["ticker"])
     p = saved.price if saved else None
     if p is None:
-        text = "No price has been saved yet."
+        text = "No price available."
     else:
         change = "4-week change not available" if p.change_4w_pct is None else f"{'-' if p.change_4w_pct < 0 else '+'}{fixed(p.change_4w_pct, 1)}% over 4 weeks"
         text = f"KES {p.kes:,.2f} on {_day(p.trade_date)}, {change}."
@@ -77,14 +77,14 @@ async def news_analyst(state: State, runtime: Runtime[Visit]) -> State:
     up, down = sum(h.score > 0 for h in headlines), sum(h.score < 0 for h in headlines)
     text = f"{up} positive, {down} negative, {len(headlines) - up - down} neutral." if headlines else "No recent headlines name the company."
     if found is None:
-        text = f"The news source did not answer. Using the headlines saved with the {_day(saved.price.trade_date)} rating: {text}"
+        text = f"News source unavailable, so using headlines from the {_day(saved.price.trade_date)} rating: {text}"
     _step(runtime, "news_analyst", "done", text)
     return {"headlines": headlines}
 
 
 async def memo_writer(state: State, runtime: Runtime[Visit]) -> State:
     key = runtime.context.api_key
-    _step(runtime, "memo_writer", "running", "Applying the formula and asking Claude to explain it" if key else "Applying the formula and writing the summary")
+    _step(runtime, "memo_writer", "running", "Applying the formula and writing the explanation" if key else "Applying the formula and writing the summary")
     c = build_company_rating(state["ticker"], state["earnings"], state["price"], state["headlines"])
     text = await explain(c, key.get_secret_value() if key else None, runtime.context.workspace_id)
     r, saved = c.rating, state["saved"]

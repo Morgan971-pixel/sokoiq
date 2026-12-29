@@ -25,7 +25,7 @@ const newsFact = (hs: Headline[]) => {
 
 const newsRule = (news: number | null, hs: Headline[]) =>
   news === 0 && hs.reduce((sum, h) => sum + h.score, 0) !== 0
-    ? "Too few were positive or negative to count, so news scores 0."
+    ? "Fewer than 3 were positive or negative, so news scores 0."
     : "The larger side sets the score.";
 
 function SourceLink({ href, children }: { href: string; children: React.ReactNode }) {
@@ -50,7 +50,7 @@ function Parts({ c }: { c: CompanyRating }) {
   const { rating: r, earnings: e, price: p } = c;
   return (
     <section aria-label="How the rating adds up" className="-mt-5 rounded-lg bg-white p-5 sm:p-8">
-      <Part name="Earnings" score={r.earnings} fact={e ? `${e.revenue_label} ${formatPct(e.revenue_change)}, ${profitFact(e)}` : "No checked results yet"}>
+      <Part name="Earnings" score={r.earnings} fact={e ? `${e.revenue_label} ${formatPct(e.revenue_change)}, ${profitFact(e)}` : "No results yet"}>
         {e && (
           <>
             <p>{e.period}, compared with a year earlier. Published {formatDate(e.published)}.</p>
@@ -69,7 +69,7 @@ function Parts({ c }: { c: CompanyRating }) {
         <div><ScoreTrack score={r.score} name="Average" large /><Zones /></div>
         <b className="hidden text-right text-xl tabular-nums md:block">{formatScore(r.score)}</b>
       </div>
-      <p className="mt-5 text-sm text-muted">BUY at +0.50 or above, SELL at {"\u2212"}0.50 or below. <Link href="/how-it-works" className="text-buy underline underline-offset-2">How the scores work</Link>.</p>
+      <p className="mt-5 text-sm text-muted">BUY at +0.50 or above, SELL at {"\u2212"}0.50 or below. <Link href="/how-it-works" className="text-buy underline underline-offset-2">Methodology</Link></p>
     </section>
   );
 }
@@ -93,7 +93,7 @@ function Headlines({ items }: { items: Headline[] }) {
   return (
     <section id="headlines">
       <h2 className="mb-2 text-2xl font-bold">Headlines</h2>
-      <p className="mb-3 text-sm text-muted">Scored by fixed word rules, such as a falling profit or a rising dividend. Each one links to its source.</p>
+      <p className="mb-3 text-sm text-muted">From the last 90 days, scored +1, 0 or {"\u2212"}1.</p>
       {scored.length > 0 && <HeadlineList items={scored} />}
       {neutral.length > 0 && (
         <details className="mt-4" open={scored.length === 0}>
@@ -112,8 +112,8 @@ export default async function CompanyPage({ params }: Props) {
     c = await load(ticker);
   } catch {
     return (
-      <Shell band={<h1 className="mt-6 text-3xl font-bold sm:text-5xl">Ratings are not loading</h1>}>
-        <p className="mt-8">The ratings service did not answer. Please refresh in a minute.</p>
+      <Shell band={<h1 className="mt-6 text-3xl font-bold sm:text-5xl">Ratings unavailable</h1>}>
+        <p className="mt-8">Ratings are temporarily unavailable. Please try again shortly.</p>
       </Shell>
     );
   }
@@ -135,7 +135,7 @@ export default async function CompanyPage({ params }: Props) {
       <Parts c={c} />
       <div className="mt-10 grid gap-10 md:grid-cols-2 [&>*]:min-w-0">
         <div className="space-y-10">
-          <section><h2 className="mb-2 text-2xl font-bold">Why this rating</h2><p>{c.summary}</p><p className="mt-3"><Link href={`/record?company=${c.ticker}`} className="text-buy underline underline-offset-2">Past ratings for {c.company}</Link></p>{c.earnings?.note && <p className="mt-3 text-sm text-muted">About the earnings figures: {c.earnings.note}</p>}</section>
+          <section><h2 className="mb-2 text-2xl font-bold">Summary</h2><p>{c.summary}</p><p className="mt-3"><Link href={`/record?company=${c.ticker}`} className="text-buy underline underline-offset-2">Rating history</Link></p>{c.earnings?.note && <p className="mt-3 text-sm text-muted">{c.earnings.note}</p>}</section>
           <LiveRun key={c.ticker} ticker={c.ticker} />
         </div>
         {c.headlines.length > 0 && <Headlines items={c.headlines} />}
